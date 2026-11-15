@@ -33,6 +33,17 @@
     - name: Git setup
       ansible.builtin.import_tasks: tasks/git-setup.yml
       tags: git
+    - name: Get trusted homebrew taps
+      ansible.builtin.command: brew trust --json=v1
+      register: homebrew_trust
+      changed_when: false
+      check_mode: false
+      tags: homebrew
+    - name: Trust homebrew taps
+      ansible.builtin.command: brew trust --tap {{ item }}
+      loop: "{{ homebrew_taps | difference((homebrew_trust.stdout | from_json).taps) }}"
+      changed_when: true
+      tags: homebrew
     - name: Include the homebrew role
       ansible.builtin.include_role:
         name: geerlingguy.mac.homebrew

@@ -12,6 +12,9 @@ tasks:
     desc: "Run the main playbook, with -K"
     aliases: [all]
     cmds:
+      # Share the sudo timestamp across ansible tasks during the run, so Touch ID isn't asked per task
+      - sudo sh -c "echo 'Defaults:$USER timestamp_type=global' > /etc/sudoers.d/ansible-run && chmod 440 /etc/sudoers.d/ansible-run"
+      - defer: sudo rm -f /etc/sudoers.d/ansible-run
       - uv run ansible-playbook main.yml -K {{.CLI_ARGS}}
     preconditions:
       - test -f .env.yml
@@ -19,9 +22,9 @@ tasks:
   playbook:homebrew:
     desc: "Update/clean the homebrew packages"
     cmds:
-      - uv run ansible-playbook main.yml -K --tags=homebrew {{.CLI_ARGS}}
-    preconditions:
-      - test -f .env.yml
+      - task: playbook
+        vars:
+          CLI_ARGS: --tags=homebrew {{.CLI_ARGS}}
 
   list-tags:
     desc: "List available tags in the playbook"

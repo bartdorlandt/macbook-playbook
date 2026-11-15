@@ -150,7 +150,7 @@ homebrew_installed_packages:
   - mas
   - mcp-grafana
   - mtr
-  - opencode
+  - anomalyco/tap/opencode-v2
   - packer
   - pouriyajamshidi/tap/tcping
   - prettyping
@@ -171,6 +171,9 @@ homebrew_installed_packages:
   - yq
   - zoxide
 
+homebrew_uninstalled_packages:
+  - opencode # conflicts with anomalyco/tap/opencode-v2
+
 homebrew_not_install_packages:
   - openssh
 
@@ -179,7 +182,9 @@ homebrew_extra_install_packages: []
 homebrew_taps:
   - martintopholm/xping
   - pouriyajamshidi/tap
-  - zkondor/dist
+  - docker/tap
+  - alvagante/tap
+  - anomalyco/tap
 
 homebrew_cask_accept_external_apps: true
 homebrew_cask_appdir: /Applications
@@ -199,7 +204,7 @@ homebrew_cask_apps:
   - elgato-control-center
   - elgato-stream-deck
   - espanso
-  - firefox
+  # - firefox
   - ghostty
   - github
   - google-chrome
@@ -215,11 +220,11 @@ homebrew_cask_apps:
   - orbstack #, trying to upgrade gives a warning and errors ansible
   - peel
   - raycast # backup in iCould/backup, also replaces clipy
-  - sbx
+  - docker/tap/sbx
   - shortcat
   - signal
   - slack
-  - smack
+  - alvagante/tap/smack
   - spotify
   - superwhisper
   - synology-image-assistant
