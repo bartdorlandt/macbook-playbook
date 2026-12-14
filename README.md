@@ -22,18 +22,19 @@ From a terminal:
 
     xcode-select --install
 
+## Install prerequisites
+
+    # install uv
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+
+    # install brew
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+
 ## Create git repo dir
 
     mkdir -p ~/git/
     git clone --recursive https://github.com/bartdorlandt/macbook-playbook.git ~/git/macbook-playbook
     cd ~/git/macbook-playbook
-
-    # install uv
-    curl -LsSf https://astral.sh/uv/install.sh | sh
-
-    uv venv
-    uv sync
-    source .venv/bin/activate
 
 ## copy and edit the .env.yml file
     cp env.yml-template .env.yml
@@ -41,7 +42,8 @@ From a terminal:
 
 ## Install dependencies for MAC
 
-    ansible-galaxy install -r requirements.yml
+    uv sync
+    uv run ansible-galaxy install -r requirements.yml
     git submodule update --init --recursive
 
 ## Run the playbook
