@@ -156,6 +156,7 @@ homebrew_installed_packages:
   - prettyping
   - pstree
   - pwgen
+  - rem-cli
   - ripgrep
   - starship
   - svu
@@ -185,6 +186,7 @@ homebrew_taps:
   - docker/tap
   - alvagante/tap
   - anomalyco/tap
+  - bro3886/tap # rem - apple reminder cli
 
 homebrew_cask_accept_external_apps: true
 homebrew_cask_appdir: /Applications
